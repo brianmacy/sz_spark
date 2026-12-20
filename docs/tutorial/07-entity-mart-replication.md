@@ -134,7 +134,7 @@ cluster conf.
   MERGE/DELETE — relationship coalesce, monotonic guard, tombstone cascade, change-gate, orphan
   reconcile). `DatabricksUcSinkSpec` covers the UC naming; a live-UC smoke is the remaining Databricks
   validation.
-- Phase-2 hardening (tracked in `NEXT_STEPS.md`): a `getRecord`-verify before an orphan delete (avoids a
+- Phase-2 hardening (planned): a `getRecord`-verify before an orphan delete (avoids a
   brief cross-batch move transient), and reconcile-read pruning.
 
 ---

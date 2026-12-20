@@ -106,7 +106,7 @@ mechanics are in [`DEAD_LETTER.md`](../DEAD_LETTER.md).
 (or two runs you're comparing) carry different engine builds, they resolve differently and perform
 differently, with no error to warn you. **Every node must run the same engine build.** Verify the
 runtime `apiVersion` (from `get_stats`) matches across the fleet before trusting any result or
-comparison. Procedure: [`BUILD_AGAINST_FLEET_ENGINE.md`](../BUILD_AGAINST_FLEET_ENGINE.md).
+comparison. Procedure: [`ENGINE_BUILD_PARITY.md`](../ENGINE_BUILD_PARITY.md).
 
 ---
 

@@ -364,13 +364,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   self-contained; folds in the hard-won lessons the reference docs scattered (engine-build parity, the
   ack-on-persist backpressure requirement, `shardRecords`=batch-size, the 1-partition/straggler-free
   operating point, the contiguous-prefix watermark). Linked as the lead entry from `README.md`.
-- **`docs/BUILD_AGAINST_FLEET_ENGINE.md`** (new) + `.claude/faqs/build/engine-build-parity.md` (new):
+- **`docs/ENGINE_BUILD_PARITY.md`** (new) + `.claude/faqs/build/engine-build-parity.md` (new):
   the mandatory engine-build-parity check. `sbt stageNatives` bakes whatever engine `SENZING_DIR`
-  holds into the FAT jar, silently; a stale `/opt/senzing` (`4.4.0.26151`) vs the fleet's
-  `4.4.0.DEVELOPMENT` was the dominant term in a ~20% apparent feeder deficit on 2026-08-07. Documents
-  the `apiVersion` (`get_stats`) parity check, the hybrid `SENZING_DIR` rebuild (DEV natives + matching
-  `sz-sdk.jar`, and the `UnsatisfiedLinkError` from mismatched jar/natives), and why the native-drift
-  gate cannot catch this.
+  holds into the FAT jar, silently; a stale `/opt/senzing` vs the fleet's newer engine build was the
+  dominant term in a ~20% apparent feeder deficit. Documents the `apiVersion` (`get_stats`) parity
+  check, rebuilding against a matching `SENZING_DIR` (and the `UnsatisfiedLinkError` from mismatched
+  jar/natives), and why the native-drift gate cannot catch this.
 - `docs/PERFORMANCE.md`: finding #2 **corrected** — the apparent Spark deficit DID reproduce and its
   root cause was the stale bundled engine (above), not the earlier confound hypothesis; rebuilding
   against the fleet engine restored CPU/throughput parity. Methodology note gains "confirm same engine

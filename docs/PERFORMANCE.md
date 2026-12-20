@@ -44,14 +44,14 @@ The subtlety that took a full day to find: an apparent ~20% Spark deficit **did 
 first hypothesis — a confound of mismatched thread counts, a still-growing DB, and a ~9% host
 asymmetry — was **wrong** (or at most a minor term). The dominant cause was a **stale engine build
 bundled in the FAT jar**. `sbt stageNatives` bakes in whatever engine `$SENZING_DIR` (`/opt/senzing`)
-holds; that was `4.4.0.26151` (2026-05-31), while the Rust fleet ran `4.4.0.DEVELOPMENT` with newer
-DB-round-trip reductions. The older engine simply did more DB round-trips per record, so the Spark
+holds; that was an older release, while the Rust fleet ran a newer engine build with fewer
+DB round-trips per record. The older engine simply did more DB round-trips per record, so the Spark
 threads waited ~2× longer in `sqlExecuting` and host CPU sat idle. Rebuilding the jar against the
 **fleet's** engine closed the gap: `.142`-Spark host CPU **44% → 55.5% ≈ `.141`-Rust 57%**, total
 system add 1562 → 1732 rec/s. Only *then* are the two loaders indistinguishable.
 
 ⚠ **Verify engine-build parity BEFORE trusting any loader A/B** — the feeder's runtime `apiVersion`
-(from `get_stats`) must equal the fleet's. See [`BUILD_AGAINST_FLEET_ENGINE.md`](BUILD_AGAINST_FLEET_ENGINE.md)
+(from `get_stats`) must equal the fleet's. See [`ENGINE_BUILD_PARITY.md`](ENGINE_BUILD_PARITY.md)
 for the check and the rebuild procedure, and `.claude/faqs/build/engine-build-parity.md` for why the
 native-drift gate does not catch this class of mismatch.
 
@@ -237,7 +237,7 @@ The path is the standard Senzing scale-out, expressed in Spark terms:
 
 ## Benchmarking (to produce real numbers)
 
-The controlled records/sec sweep below has **not yet been run** (NEXT_STEPS #11) — no headline
+The controlled records/sec sweep below has **not yet been run** — no headline
 throughput figure is published. (The application itself *has* run on-prem at 100M+ scale, reaching
 throughput parity with the native Rust consumer — see "Measured findings" above; what is missing is a
 controlled sweep that establishes the DB-saturation point and a defensible records/sec number.) The

@@ -19,7 +19,7 @@ SENZING_DIR=/opt/senzing sbt stageNatives assembly
 
 > ⚠ **Engine-build parity.** Whatever engine is in `SENZING_DIR` is baked into the jar. If you're
 > joining an existing fleet, build against *that* fleet's engine and verify the `apiVersion` matches —
-> see [`BUILD_AGAINST_FLEET_ENGINE.md`](../BUILD_AGAINST_FLEET_ENGINE.md).
+> see [`ENGINE_BUILD_PARITY.md`](../ENGINE_BUILD_PARITY.md).
 
 ## 2. Point at a repository
 

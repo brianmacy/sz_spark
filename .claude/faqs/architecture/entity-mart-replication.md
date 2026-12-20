@@ -6,7 +6,7 @@ relationships in near-real-time. It is NOT a second engine pass: it rides the af
 feed the ingest feeders already emit (`WITH_INFO` → `AFFECTED_ENTITIES`), so every `add_record` that
 moves an entity triggers exactly the re-projection of the entities it touched.
 
-**Design of record:** `~/.claude/plans/sz_spark_entity_map_delta_replication.md` (GetCore → EntityMartRows
+**Design:** `docs/tutorial/07-entity-mart-replication.md` (GetCore → EntityMartRows
 → EntityMartSink seam, LocalDeltaSink/DatabricksUcSink, EntityMartSync/Snapshot/Reconcile, flag set §7.4,
 open questions O1–O6).
 
@@ -110,7 +110,7 @@ doc mandates both since relationships are asymmetric — our coalesce MERGE is p
 per batch; denormalized tables (NOT the "raw JSON blob as schema" anti-pattern); canonical sorted-key
 change hash.
 
-Reference gaps status (tracked in NEXT_STEPS): (1) **✅ hash change-gate wired** —
+Reference gaps status: (1) **✅ hash change-gate wired** —
 `EntityMartSink.selectChanged` drops entities whose stored `entity_hash` is unchanged before frames are
 built ("skip if unchanged"). The stored hashes are read `VERSION AS OF` the `entity` table version current when
 the gate is built: the gate is lazy and `upsert` evaluates it after its `entity` MERGE, so reading the live

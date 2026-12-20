@@ -7,11 +7,10 @@ SDK jar out of `$SENZING_DIR` (default `/opt/senzing`) and bakes them into the F
 build happens to be installed there is the engine your Spark executors will run — silently. There is
 **no** signal at build or run time that it differs from the fleet you are comparing against.
 
-This bit us on 2026-08-07: the Spark feeder measured ~20% slower than the native Rust fleet on the
+This bit us once: the Spark feeder measured ~20% slower than the native Rust fleet on the
 same DB. After ruling out host, executor topology, connection counts, network, and lock contention,
-the cause was a **stale engine in the jar** — `/opt/senzing` was `4.4.0.26151` (built 2026-05-31),
-while the Rust fleet ran `4.4.0.DEVELOPMENT` carrying newer DB-round-trip reductions (arena / redo
-de-batch / candidate-read). Same feeder, same DB, same concurrency — the older engine just did more
+the cause was a **stale engine in the jar** — `/opt/senzing` held an older release, while the Rust
+fleet ran a newer engine build with fewer DB round-trips per record. Same feeder, same DB, same concurrency — the older engine just did more
 DB round-trips per record. Rebuilding the jar against the fleet's engine restored parity
 (`.142`-Spark host CPU 44% → 55.5% ≈ `.141`-Rust 57%; total system add 1562 → 1732 rec/s).
 
@@ -21,13 +20,13 @@ The feeder's runtime engine `apiVersion` (from `get_stats`) MUST equal the fleet
 
 ```
 docker logs sz-spark-feeder | grep -oE '"apiVersion":"[^"]+"' | tail -1   # feeder
-docker logs compose-app-1   | grep -oE '"apiVersion":"[^"]+"' | tail -1   # fleet (on .141)
+docker logs <consumer-container> | grep -oE '"apiVersion":"[^"]+"' | tail -1   # fleet
 ```
 
 If they differ, the jar was built against the wrong engine — rebuild against the fleet's, then
-redeploy and re-check. The full procedure (building a hybrid `SENZING_DIR` from a G2 DEV dist +
-the matching `sz-sdk.jar`, and the `UnsatisfiedLinkError` you hit if the jar and natives come from
-different builds) is in **`docs/BUILD_AGAINST_FLEET_ENGINE.md`**.
+redeploy and re-check. The full procedure (pointing `SENZING_DIR` at an install whose natives and
+`sz-sdk.jar` come from the same release, and the `UnsatisfiedLinkError` you hit if they don't) is in
+**`docs/ENGINE_BUILD_PARITY.md`**.
 
 ## Why the native-drift gate does NOT catch this
 

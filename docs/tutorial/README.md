@@ -52,4 +52,4 @@ Not on either? Guide 05 shows how to point the engine at **your** source — the
 These guides teach the concepts; the reference docs go deep on specifics —
 [`DESIGN.md`](../DESIGN.md), [`PERFORMANCE.md`](../PERFORMANCE.md),
 [`PARALLEL_BATCH_FEEDER.md`](../PARALLEL_BATCH_FEEDER.md), [`DEAD_LETTER.md`](../DEAD_LETTER.md),
-[`DATABRICKS.md`](../DATABRICKS.md), [`BUILD_AGAINST_FLEET_ENGINE.md`](../BUILD_AGAINST_FLEET_ENGINE.md).
+[`DATABRICKS.md`](../DATABRICKS.md), [`ENGINE_BUILD_PARITY.md`](../ENGINE_BUILD_PARITY.md).

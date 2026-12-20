@@ -5,6 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+- **Dockerfile: no Senzing-published image.** The `libpq-source` stage took `libpq.so.5.17` from
+  `senzing/senzingsdk-runtime:4.3.3`, which is no longer on Docker Hub and is published for evaluation
+  only. It now installs Debian 13's own `libpq5` on a pinned `debian:13-slim` and fails the build if
+  `libpq.so.5.17` is missing.
+
 ## [0.5.1] - 2026-11-09
 
 ### Changed

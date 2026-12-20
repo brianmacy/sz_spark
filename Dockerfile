@@ -46,8 +46,8 @@
 #   libpostgresqlplugin.so calls PQsetChunkedRowsMode — the PG17 chunked-rows client
 #   API. noble's stock libpq5 is 16.14 (libpq.so.5.16) which does NOT export that
 #   symbol, so the plugin silently falls back to a slower non-chunked path and burns
-#   extra client CPU. We therefore graft the libpq.so.5.17 file (17.10) out of
-#   senzing/senzingsdk-runtime:4.3.3 (Debian 13/trixie) and repoint libpq.so.5 at it.
+#   extra client CPU. We therefore graft the libpq.so.5.17 file out of Debian 13's
+#   (trixie) own libpq5 package and repoint libpq.so.5 at it.
 #   VERIFIED ABI-CLEAN against noble: libpq.so.5.17 requires max GLIBC_2.38 (noble
 #   provides 2.39) and OPENSSL_3.0.0 (noble provides), and every NEEDED soname
 #   (libssl.so.3, libgssapi_krb5.so.2, libldap.so.2, libkrb5.so.3, libsasl2.so.2,
@@ -67,8 +67,13 @@ FROM apache/spark:4.0.1-scala2.13-java21-ubuntu AS spark-source
 
 # ── Stage 1b: source of the libpq.so.5.17 object (Debian 13/trixie build) ───────
 # Only the single libpq shared object is taken from here; its dependency closure is
-# satisfied by noble's own libpq5 apt install below (see WHY libpq 5.17 above).
-FROM senzing/senzingsdk-runtime:4.3.3 AS libpq-source
+# satisfied by noble's own libpq5 apt install below (see WHY libpq 5.17 above). A
+# plain Debian 13 image with its own libpq5 package; no Senzing-published image.
+FROM debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS libpq-source
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libpq5 \
+    && test -f /usr/lib/x86_64-linux-gnu/libpq.so.5.17 \
+    && rm -rf /var/lib/apt/lists/*
 
 # ── Stage 2: Ubuntu 24.04 runtime (glibc 2.39) + JRE 21 + libpq5 ────────────────
 FROM ubuntu:24.04
